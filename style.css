@@ -1,0 +1,540 @@
+/* Design Tokens */
+:root {
+    --background: #0F1113;
+    --text: #D6D6D6;
+    --accent: #21D4FD;
+    --error: #FF4D4D;
+    --success: #00E676;
+    --font-family: 'Inter', sans-serif;
+    --panel-bg: rgba(255, 255, 255, 0.03);
+    --border: rgba(255, 255, 255, 0.08);
+    --hover-bg: rgba(255, 255, 255, 0.06);
+    --border-radius: 12px;
+    --transition: all 0.3s ease;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-family);
+    background-color: var(--background);
+    color: var(--text);
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 2rem 1rem;
+}
+
+.app-container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.main-content {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.left-panel,
+.right-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.app-header {
+    text-align: center;
+    margin-bottom: 1rem;
+}
+
+.app-header h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: -0.5px;
+    margin-bottom: 0.5rem;
+    background: linear-gradient(90deg, #fff, var(--accent));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.app-header p {
+    color: rgba(214, 214, 214, 0.7);
+}
+
+.section {
+    background-color: var(--panel-bg);
+    border: 1px solid var(--border);
+    border-radius: var(--border-radius);
+    padding: 1.5rem;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+    backdrop-filter: blur(10px);
+}
+
+.section h2 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    color: #fff;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 0.75rem;
+}
+
+.expense-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.form-row {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    flex: 1;
+}
+
+.radio-group {
+    display: flex;
+    gap: 1rem;
+    background-color: rgba(0, 0, 0, 0.2);
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+}
+
+.radio-label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+    color: #fff;
+}
+
+.radio-label input[type="radio"] {
+    width: 1.2rem;
+    height: 1.2rem;
+    accent-color: var(--accent);
+    margin: 0;
+    padding: 0;
+}
+
+label {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: rgba(214, 214, 214, 0.9);
+}
+
+input {
+    background-color: rgba(0, 0, 0, 0.2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+    color: #fff;
+    font-size: 1rem;
+    font-family: inherit;
+    transition: var(--transition);
+    outline: none;
+    width: 100%;
+}
+
+input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(33, 212, 253, 0.15);
+}
+
+input::placeholder {
+    color: rgba(214, 214, 214, 0.3);
+}
+
+.error-message {
+    color: var(--error);
+    font-size: 0.85rem;
+    min-height: 1.2rem;
+    display: block;
+}
+
+.form-actions {
+    display: flex;
+    gap: 1rem;
+    margin-top: 0.5rem;
+}
+
+.btn-primary,
+.btn-secondary {
+    background: linear-gradient(135deg, var(--accent), #0b9edb);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 0.875rem 1.5rem;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.btn-secondary {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid var(--border);
+    color: var(--text);
+}
+
+.btn-primary:hover,
+.btn-secondary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(33, 212, 253, 0.3);
+}
+
+.btn-secondary:hover {
+    box-shadow: 0 4px 15px rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.btn-primary:active,
+.btn-secondary:active {
+    transform: translateY(0);
+}
+
+.summary-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 1rem;
+    padding-bottom: 0.75rem;
+}
+
+.summary-header h2 {
+    margin-bottom: 0;
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.summary-section {
+    text-align: center;
+}
+
+.balance-cards {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 1rem;
+    overflow: hidden;
+    width: 100%;
+}
+
+.balance-card {
+    background-color: rgba(0, 0, 0, 0.2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.card-label {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: rgba(214, 214, 214, 0.6);
+    margin-bottom: 0.5rem;
+}
+
+.total-display {
+    font-size: 2.3rem;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: -1px;
+}
+
+.text-income {
+    color: var(--success);
+}
+
+.text-expense {
+    color: var(--error);
+}
+
+.net-balance .total-display {
+    color: var(--accent);
+}
+
+.balance-card.net-balance {
+    grid-column: 1 / -1;
+    /* span all columns */
+}
+
+.chart-container {
+    width: 100%;
+    aspect-ratio: 2 / 1;
+    max-height: 400px;
+    position: relative;
+}
+
+.list-header {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr 1fr 70px;
+    gap: 1rem;
+    padding: 0.75rem 1rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: rgba(214, 214, 214, 0.5);
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 0.5rem;
+}
+
+.expense-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    max-height: 550px;
+    overflow-y: auto;
+    padding-right: 0.5rem;
+}
+
+/* Custom Scrollbar */
+.expense-list::-webkit-scrollbar {
+    width: 6px;
+}
+
+.expense-list::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.1);
+    border-radius: 10px;
+}
+
+.expense-list::-webkit-scrollbar-thumb {
+    background: var(--border);
+    border-radius: 10px;
+}
+
+.expense-item {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr 1fr 70px;
+    gap: 1rem;
+    align-items: center;
+    background-color: rgba(0, 0, 0, 0.2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+    transition: var(--transition);
+}
+
+.expense-item.income {
+    border-left: 4px solid var(--success);
+}
+
+.expense-item.expense {
+    border-left: 4px solid var(--error);
+}
+
+.expense-item:hover {
+    background-color: var(--hover-bg);
+    border-color: rgba(255, 255, 255, 0.15);
+}
+
+.cell-group {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.expense-name {
+    font-weight: 500;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.expense-subtext {
+    font-size: 0.75rem;
+    color: rgba(214, 214, 214, 0.5);
+    white-space: nowrap;
+}
+
+.expense-amount {
+    font-family: monospace;
+    font-size: 1.1rem;
+    color: #fff;
+}
+
+.expense-amount.income {
+    color: var(--success);
+}
+
+.expense-amount.expense {
+    color: var(--error);
+}
+
+.action-buttons {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.btn-delete,
+.btn-edit {
+    background: transparent;
+    color: var(--error);
+    border: 1px solid rgba(255, 77, 77, 0.3);
+    border-radius: 6px;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: var(--transition);
+    font-size: 1.2rem;
+    line-height: 1;
+}
+
+.btn-edit {
+    color: var(--accent);
+    border: 1px solid rgba(33, 212, 253, 0.3);
+    font-size: 1rem;
+}
+
+.btn-delete:hover {
+    background-color: rgba(255, 77, 77, 0.1);
+    border-color: var(--error);
+    transform: scale(1.05);
+}
+
+.btn-edit:hover {
+    background-color: rgba(33, 212, 253, 0.1);
+    border-color: var(--accent);
+    transform: scale(1.05);
+}
+
+.empty-state {
+    text-align: center;
+    padding: 2rem;
+    color: rgba(214, 214, 214, 0.5);
+    font-style: italic;
+    grid-column: 1 / -1;
+}
+
+@media (min-width: 600px) {
+    .balance-cards {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (min-width: 768px) {
+    .app-container {
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    .form-row {
+        flex-direction: row;
+    }
+}
+
+@media (min-width: 900px) {
+    .main-content {
+        flex-direction: row;
+        align-items: stretch;
+    }
+
+    .left-panel {
+        flex: 1;
+        min-width: 300px;
+    }
+
+    .right-panel {
+        flex: 1.5;
+    }
+}
+
+/* Print Styles */
+@media print {
+    body {
+        background: white;
+        color: black;
+        padding: 0;
+    }
+
+    .app-container {
+        max-width: 100%;
+    }
+
+    .app-header p,
+    .expense-form,
+    .summary-header button,
+    .action-col,
+    .action-buttons,
+    #expense-chart {
+        display: none !important;
+    }
+
+    h2 {
+        color: black !important;
+    }
+
+    .section {
+        box-shadow: none;
+        border: none;
+        background: transparent;
+        padding: 1rem 0;
+        backdrop-filter: none;
+    }
+
+    .balance-cards {
+        display: flex;
+        justify-content: space-between;
+        gap: 1rem;
+    }
+
+    .balance-card {
+        border: none;
+        padding: 0;
+        align-items: flex-start;
+    }
+
+    .total-display {
+        color: black;
+        text-align: left;
+        font-size: 1.5rem;
+    }
+
+    .expense-item {
+        background: transparent;
+        border: none;
+        border-bottom: 1px solid #ccc;
+        color: black;
+    }
+
+    .expense-amount,
+    .expense-name,
+    .expense-subtext,
+    .total-display.text-income,
+    .total-display.text-expense {
+        color: black;
+    }
+
+    .list-header {
+        border-color: #333;
+        color: #333;
+    }
+}

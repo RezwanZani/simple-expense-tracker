@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Expense Tracker</title>
+    <meta name="description"
+        content="A static web app where users enter expenses and see total spending calculated automatically.">
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <h1>Finance Tracker</h1>
+            <p>Track your income and expenses</p>
+        </header>
+
+        <main class="main-content">
+            <div class="left-panel">
+                <section class="section">
+                    <h2>Add Transaction</h2>
+                    <form id="expense-form" class="expense-form" novalidate>
+                        <div class="form-group type-group">
+                            <label>Transaction Type</label>
+                            <div class="radio-group">
+                                <label class="radio-label">
+                                    <input type="radio" name="type" value="expense" checked>
+                                    Expense
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="type" value="income">
+                                    Income
+                                </label>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="expense-name">Description</label>
+                                <input type="text" id="expense-name" name="name" placeholder="e.g., Groceries"
+                                    aria-describedby="name-error">
+                                <span class="error-message" id="name-error" aria-live="polite"></span>
+                            </div>
+                            <div class="form-group">
+                                <label for="expense-amount">Amount</label>
+                                <input type="number" id="expense-amount" name="amount" placeholder="e.g., 50.00"
+                                    step="0.01" aria-describedby="amount-error">
+                                <span class="error-message" id="amount-error" aria-live="polite"></span>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="expense-category">Category</label>
+                                <input type="text" id="expense-category" name="category"
+                                    placeholder="e.g., Food, Salary" aria-describedby="category-error">
+                                <span class="error-message" id="category-error" aria-live="polite"></span>
+                            </div>
+                            <div class="form-group">
+                                <label for="expense-date">Date</label>
+                                <input type="date" id="expense-date" name="date" aria-describedby="date-error">
+                                <span class="error-message" id="date-error" aria-live="polite"></span>
+                            </div>
+                            <div class="form-group">
+                                <label for="expense-time">Time</label>
+                                <input type="time" id="expense-time" name="time" aria-describedby="time-error">
+                                <span class="error-message" id="time-error" aria-live="polite"></span>
+                            </div>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" id="submit-btn" class="btn-primary">Add Transaction</button>
+                            <button type="button" id="cancel-edit-btn" class="btn-secondary hidden"
+                                style="display: none;">Cancel</button>
+                        </div>
+                    </form>
+                </section>
+
+                <section class="section summary-section">
+                    <div class="summary-header">
+                        <h2>Financial Summary</h2>
+                        <button type="button" class="btn-secondary" id="btn-print">🖨️ Print</button>
+                    </div>
+
+                    <div class="balance-cards">
+                        <div class="balance-card">
+                            <span class="card-label">Total Income</span>
+                            <div class="total-display text-income" id="income-summary" aria-live="polite">$0.00</div>
+                        </div>
+                        <div class="balance-card">
+                            <span class="card-label">Total Expenses</span>
+                            <div class="total-display text-expense" id="expense-summary" aria-live="polite">$0.00</div>
+                        </div>
+                        <div class="balance-card net-balance">
+                            <span class="card-label">Net Balance</span>
+                            <div class="total-display" id="total-summary" aria-live="polite">$0.00</div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="section">
+                    <h2>Expense Breakdown</h2>
+                    <div class="chart-container">
+                        <canvas id="expense-chart" aria-label="Expense bar chart" role="img"></canvas>
+                    </div>
+                </section>
+            </div>
+
+            <section class="section right-panel">
+                <h2>Transactions</h2>
+                <div class="list-header">
+                    <span>Date/Time</span>
+                    <span>Desc/Category</span>
+                    <span>Amount</span>
+                    <span class="action-col">Actions</span>
+                </div>
+                <ul id="expense-list" class="expense-list" aria-label="List of transactions">
+                    <!-- Expenses will be dynamically injected here -->
+                </ul>
+            </section>
+        </main>
+    </div>
+</body>
+
+</html>
